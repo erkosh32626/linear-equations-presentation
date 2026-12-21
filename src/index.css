@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat Variable", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text Variable", "Golos Text", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --font-display: "Montserrat Variable", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text Variable", "Golos Text", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: #ffffff;
+  background: linear-gradient(135deg, #351c4d 0%, #522b75 48%, #6f3e96 100%);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   LILAC (СИРЕНЬ) WATERFALL & BOTANICAL SWAY ANIMATIONS
+   ========================================================================== */
+@keyframes waterfallDrop {
+  0% {
+    transform: translate3d(0, -16vh, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate3d(14px, 48vh, 0) rotate(10deg);
+  }
+  100% {
+    transform: translate3d(-8px, 114vh, 0) rotate(-12deg);
+  }
+}
+
+@keyframes lilacBreeze {
+  0%,
+  100% {
+    transform: rotate(-2.2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2.4deg) scale(1.018);
+  }
+}
+
+/* 3D Satin Clay Lilac Palette Cycles */
+@keyframes satinLilacCycleA {
+  0%,
+  100% {
+    color: #e9d5ff;
+    text-shadow:
+      0 1px 0 #faf5ff,
+      0 2px 0 #d8b4fe,
+      0 3px 0 #a855f7,
+      0 4px 0 #6b21a8,
+      0 6px 14px rgba(24, 10, 42, 0.55),
+      0 0 22px rgba(216, 180, 254, 0.42);
+  }
+  50% {
+    color: #f5d0fe;
+    text-shadow:
+      0 1px 0 #fdf4ff,
+      0 2px 0 #f0abfc,
+      0 3px 0 #d946ef,
+      0 4px 0 #86198f,
+      0 6px 14px rgba(24, 10, 42, 0.55),
+      0 0 22px rgba(240, 171, 252, 0.42);
+  }
+}
+
+@keyframes satinLilacCycleB {
+  0%,
+  100% {
+    color: #fbcfe8;
+    text-shadow:
+      0 1px 0 #fdf2f8,
+      0 2px 0 #f9a8d4,
+      0 3px 0 #ec4899,
+      0 4px 0 #9d174d,
+      0 6px 14px rgba(24, 10, 42, 0.55),
+      0 0 22px rgba(249, 168, 212, 0.38);
+  }
+  50% {
+    color: #ddd6fe;
+    text-shadow:
+      0 1px 0 #f5f3ff,
+      0 2px 0 #c4b5fd,
+      0 3px 0 #8b5cf6,
+      0 4px 0 #5b21b6,
+      0 6px 14px rgba(24, 10, 42, 0.55),
+      0 0 22px rgba(196, 181, 253, 0.40);
+  }
+}
+
+@keyframes satinLilacCycleC {
+  0%,
+  100% {
+    color: #a7f3d0;
+    text-shadow:
+      0 1px 0 #ecfdf5,
+      0 2px 0 #6ee7b7,
+      0 3px 0 #10b981,
+      0 4px 0 #065f46,
+      0 6px 14px rgba(24, 10, 42, 0.52),
+      0 0 20px rgba(110, 231, 183, 0.34);
+  }
+  50% {
+    color: #e9d5ff;
+    text-shadow:
+      0 1px 0 #faf5ff,
+      0 2px 0 #c084fc,
+      0 3px 0 #9333ea,
+      0 4px 0 #581c87,
+      0 6px 14px rgba(24, 10, 42, 0.55),
+      0 0 22px rgba(216, 180, 254, 0.40);
+  }
+}
+
+.waterfall-glyph {
+  font-family: var(--font-display);
+  font-weight: 850;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   LILAC SATIN CLAYMORPHISM / GLASSMORPHISM BENTO CARDS (4 VARIANTS)
+   ========================================================================== */
+.bento-card {
+  position: relative;
+  border-radius: 28px;
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  border: 1px solid rgba(243, 232, 255, 0.28);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+
+/* 1. panel — Pearl-Lilac Satin Glass */
+.bento-card--panel {
+  background: linear-gradient(
+    145deg,
+    rgba(245, 235, 255, 0.17) 0%,
+    rgba(216, 180, 254, 0.10) 52%,
+    rgba(58, 28, 86, 0.46) 100%
+  );
+  box-shadow:
+    0 22px 48px -12px rgba(22, 8, 38, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -10px 24px rgba(192, 132, 252, 0.14);
+}
+
+/* 2. highlight — Blooming Syringa Lilac Accent */
+.bento-card--highlight {
+  background: linear-gradient(
+    145deg,
+    rgba(216, 180, 254, 0.34) 0%,
+    rgba(168, 85, 247, 0.25) 50%,
+    rgba(88, 28, 135, 0.54) 100%
+  );
+  border-color: rgba(233, 213, 255, 0.46);
+  box-shadow:
+    0 24px 52px -12px rgba(59, 7, 100, 0.60),
+    0 0 34px rgba(216, 180, 254, 0.22),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.52),
+    inset 0 -12px 26px rgba(192, 132, 252, 0.26);
+}
+
+/* 3. emerald — Lilac Leaf Botanical Sage-Mint */
+.bento-card--emerald {
+  background: linear-gradient(
+    145deg,
+    rgba(52, 211, 153, 0.25) 0%,
+    rgba(16, 185, 129, 0.16) 52%,
+    rgba(30, 56, 68, 0.48) 100%
+  );
+  border-color: rgba(167, 243, 208, 0.38);
+  box-shadow:
+    0 24px 48px -12px rgba(6, 78, 59, 0.50),
+    0 0 28px rgba(52, 211, 153, 0.16),
+    inset 0 1.5px 1.5px rgba(209, 250, 229, 0.46),
+    inset 0 -12px 24px rgba(16, 185, 129, 0.18);
+}
+
+/* 4. amber — Rose-Blossom Gold Accent */
+.bento-card--amber {
+  background: linear-gradient(
+    145deg,
+    rgba(244, 114, 182, 0.27) 0%,
+    rgba(251, 191, 36, 0.17) 52%,
+    rgba(78, 32, 74, 0.48) 100%
+  );
+  border-color: rgba(251, 207, 232, 0.42);
+  box-shadow:
+    0 24px 48px -12px rgba(80, 24, 68, 0.52),
+    0 0 28px rgba(244, 114, 182, 0.18),
+    inset 0 1.5px 1.5px rgba(253, 242, 248, 0.48),
+    inset 0 -12px 24px rgba(244, 114, 182, 0.20);
+}
+
+/* Mouse-following Spotlight Ring */
+.bento-spotlight-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 28px;
+  padding: 1.6px;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(233, 213, 255, 0.72) 34%,
+    rgba(249, 168, 212, 0.34) 58%,
+    transparent 80%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Glossy Lilac Clay CTA Button */
+.clay-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%);
+  border: 1px solid rgba(250, 245, 255, 0.42);
+  box-shadow:
+    0 12px 28px -4px rgba(126, 34, 206, 0.65),
+    0 0 24px rgba(216, 180, 254, 0.46),
+    inset 0 2px 3px rgba(255, 255, 255, 0.58),
+    inset 0 -4px 8px rgba(59, 7, 100, 0.48);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.clay-cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 16px 34px -4px rgba(126, 34, 206, 0.8),
+    0 0 32px rgba(233, 213, 255, 0.65),
+    inset 0 2px 4px rgba(255, 255, 255, 0.68),
+    inset 0 -4px 8px rgba(59, 7, 100, 0.48);
+}
+
+.clay-cta-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Academic Note Bubble */
+.imessage-bubble {
+  position: relative;
+  border-radius: 22px 22px 22px 6px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.90) 0%, rgba(126, 34, 206, 0.92) 55%, rgba(107, 33, 168, 0.92) 100%);
+  border: 1px solid rgba(243, 232, 255, 0.38);
+  box-shadow:
+    0 14px 30px -8px rgba(36, 12, 60, 0.62),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.48);
+}
+
+/* Lilac Glass Whiteboard Surface */
+.whiteboard-surface {
+  background-color: rgba(28, 13, 44, 0.56);
+  background-image: radial-gradient(rgba(233, 213, 255, 0.20) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  box-shadow:
+    inset 0 2px 14px rgba(14, 5, 24, 0.65),
+    0 12px 32px rgba(20, 8, 36, 0.45);
+}
